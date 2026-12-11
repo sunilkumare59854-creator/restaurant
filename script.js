@@ -137,19 +137,79 @@ if ('IntersectionObserver' in window && sections.length) {
     sections.forEach((section) => sectionObserver.observe(section));
 }
 
-/* --------------------------------------------------------------- menu filter */
+/* --------------------------------------------------------------- menu */
 
 const menuCards = $$('.menu-card');
 const menuTabs = $$('.menu-tab');
 const menuMeta = $('#menuMeta');
+const menuSearch = $('#menuSearch');
+const menuEmpty = $('#menuEmpty');
+const menuReset = $('#menuReset');
 
-function applyMenuFilter(category) {
+const categoryLabels = {
+    starters: 'Starters',
+    mains: 'Mains',
+    breads: 'Breads & Rice',
+    desserts: 'Desserts',
+    drinks: 'Drinks'
+};
+
+let activeCategory = 'all';
+
+const dishTitle = (card) => $('h3', card)?.textContent.trim() || '';
+const dishDesc = (card) => $('.menu-body p', card)?.textContent.trim() || '';
+const dishCategory = (card) => categoryLabels[card.dataset.category] || 'Dish';
+
+// Add a category kicker, a "view dish" hint and button semantics to every card
+menuCards.forEach((card) => {
+    const body = $('.menu-body', card);
+    const top = $('.menu-top', card);
+
+    const kicker = document.createElement('span');
+    kicker.className = 'menu-kicker';
+    kicker.textContent = dishCategory(card);
+    body.insertBefore(kicker, top);
+
+    const view = document.createElement('span');
+    view.className = 'menu-view';
+    view.innerHTML = 'View dish <span aria-hidden="true">&#8594;</span>';
+    body.appendChild(view);
+
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `View details for ${dishTitle(card)}`);
+});
+
+// Category counts on the tabs
+menuTabs.forEach((tab) => {
+    const filter = tab.dataset.filter;
+    const count = filter === 'all'
+        ? menuCards.length
+        : menuCards.filter((card) => card.dataset.category === filter).length;
+
+    const badge = document.createElement('span');
+    badge.className = 'tab-count';
+    badge.textContent = String(count);
+    tab.appendChild(badge);
+});
+
+function matchesSearch(card) {
+    const query = menuSearch.value.trim().toLowerCase();
+    if (!query) return true;
+
+    const haystack = `${dishTitle(card)} ${dishDesc(card)} ${dishCategory(card)}`.toLowerCase();
+    return haystack.includes(query);
+}
+
+function applyMenuFilter(category = activeCategory) {
+    activeCategory = category;
     let visible = 0;
 
     menuCards.forEach((card) => {
-        const match = category === 'all' || card.dataset.category === category;
-        card.hidden = !match;
-        if (match) visible += 1;
+        const inCategory = category === 'all' || card.dataset.category === category;
+        const show = inCategory && matchesSearch(card);
+        card.hidden = !show;
+        if (show) visible += 1;
     });
 
     menuTabs.forEach((tab) => {
@@ -161,11 +221,125 @@ function applyMenuFilter(category) {
     if (menuMeta) {
         menuMeta.textContent = `${visible} ${visible === 1 ? 'dish' : 'dishes'} · updated seasonally`;
     }
+
+    if (menuEmpty) menuEmpty.hidden = visible !== 0;
 }
 
 menuTabs.forEach((tab) => {
     tab.addEventListener('click', () => applyMenuFilter(tab.dataset.filter || 'all'));
 });
+
+if (menuSearch) {
+    menuSearch.addEventListener('input', () => applyMenuFilter());
+}
+
+if (menuReset) {
+    menuReset.addEventListener('click', () => {
+        menuSearch.value = '';
+        applyMenuFilter('all');
+        menuSearch.focus();
+    });
+}
+
+/* --------------------------------------------------------------- dish quick view */
+
+const dishModal = $('#dishModal');
+const dishImg = $('#dishImg');
+const dishFlag = $('#dishFlag');
+const dishCat = $('#dishCat');
+const dishTitleEl = $('#dishTitle');
+const dishDescEl = $('#dishDesc');
+const dishTags = $('#dishTags');
+const dishPrice = $('#dishPrice');
+const dishClose = $('#dishClose');
+const dishReserve = $('#dishReserve');
+
+let lastDishTrigger = null;
+
+function openDish(card) {
+    const price = $('.menu-price', card);
+    const flag = $('.menu-flag', card);
+    const image = $('img', card);
+
+    dishTitleEl.textContent = dishTitle(card);
+    dishCat.textContent = dishCategory(card);
+    dishDescEl.textContent = dishDesc(card);
+    dishPrice.textContent = price ? price.textContent : '';
+    dishImg.src = image?.src || '';
+    dishImg.alt = image?.alt || dishTitle(card);
+
+    if (flag) {
+        dishFlag.textContent = flag.textContent;
+        dishFlag.hidden = false;
+    } else {
+        dishFlag.hidden = true;
+    }
+
+    dishTags.innerHTML = '';
+    $$('.chip', card).forEach((chip) => {
+        const clone = document.createElement('span');
+        clone.className = chip.className;
+        clone.textContent = chip.textContent;
+        dishTags.appendChild(clone);
+    });
+
+    lastDishTrigger = card;
+    dishModal.classList.add('open');
+    dishModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+    dishClose.focus();
+}
+
+function closeDish(restoreFocus = true) {
+    if (!dishModal.classList.contains('open')) return;
+
+    dishModal.classList.remove('open');
+    dishModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+
+    if (restoreFocus && lastDishTrigger) lastDishTrigger.focus();
+}
+
+menuCards.forEach((card) => {
+    card.addEventListener('click', () => openDish(card));
+    card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openDish(card);
+        }
+    });
+});
+
+dishClose.addEventListener('click', () => closeDish());
+
+dishModal.addEventListener('click', (event) => {
+    if (event.target === dishModal) closeDish();
+});
+
+dishReserve.addEventListener('click', () => closeDish(false));
+
+// Keep keyboard focus inside the panel while it is open
+dishModal.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+
+    const focusable = $$('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])', dishModal)
+        .filter((el) => el.offsetParent !== null);
+
+    if (!focusable.length) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+    }
+});
+
+applyMenuFilter('all');
 
 /* --------------------------------------------------------------- gallery lightbox */
 
@@ -465,6 +639,7 @@ document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
         closeNav();
         closeLightbox();
+        closeDish();
     }
 });
 

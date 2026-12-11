@@ -2156,6 +2156,14 @@ main,
         grid-template-columns: 1fr;
     }
 
+    .menu-toolbar {
+        margin-bottom: 26px;
+    }
+
+    .menu-search {
+        width: 100%;
+    }
+
     .menu-tabs {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -2206,6 +2214,32 @@ main,
 
     .toast {
         bottom: 76px;
+    }
+}
+
+@media (max-width: 760px) {
+    .dish-modal {
+        padding: 16px;
+    }
+
+    .dish-panel {
+        grid-template-columns: 1fr;
+        max-height: 88vh;
+        overflow-y: auto;
+    }
+
+    .dish-media {
+        min-height: 210px;
+        height: 210px;
+    }
+
+    .dish-info {
+        overflow: visible;
+        padding: 24px;
+    }
+
+    .dish-foot {
+        margin-top: 8px;
     }
 }
 

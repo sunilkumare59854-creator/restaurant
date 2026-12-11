@@ -37,7 +37,8 @@ python -m http.server 5500
 - Sticky, blur-on-scroll header with active-section link highlighting
 - Animated hero stats, marquee strip, scroll-reveal sections
 - A fixed, translucent background scene with 26 slowly moving shapes (rings, blobs, dots, leaves)
-- Filterable menu (tab accessibility included)
+- Filterable menu with category counts, live search and a friendly no-results state
+- Dish quick-view modal (image, price, tags, reserve CTA) with keyboard focus trap
 - Gallery with keyboard-friendly lightbox (Esc / backdrop to close)
 - Auto-rotating review slider with dots, arrows and hover-pause
 - Reservation form with inline validation, date limits and success message
