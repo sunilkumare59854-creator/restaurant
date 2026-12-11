@@ -1540,6 +1540,255 @@ h1 em {
     transform: rotate(90deg);
 }
 
+/* ------------------------------- animated background shapes */
+
+.hero,
+.about,
+.menu-section,
+.gallery-section,
+.reserve {
+    position: relative;
+    overflow: hidden;
+}
+
+.shapes {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* keep real content above the decoration */
+.shapes ~ .wrap {
+    position: relative;
+    z-index: 1;
+}
+
+.shape {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.shape.ring {
+    border: 1px solid rgba(193, 146, 69, 0.30);
+    border-radius: 50%;
+}
+
+.shape.blob {
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 32%, rgba(193, 146, 69, 0.20), rgba(193, 146, 69, 0) 68%);
+    filter: blur(2px);
+}
+
+.shape.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(193, 146, 69, 0.34);
+}
+
+.shape.outline {
+    border: 1px solid rgba(20, 52, 42, 0.13);
+    border-radius: 24%;
+}
+
+.shape.leaf {
+    background: rgba(20, 52, 42, 0.07);
+    border-radius: 62% 8% 62% 8%;
+}
+
+/* hero */
+.hero .shape:nth-child(1) {
+    width: 380px;
+    height: 380px;
+    top: -150px;
+    left: -130px;
+    animation: shapeFloat 22s ease-in-out infinite;
+}
+
+.hero .shape:nth-child(2) {
+    width: 340px;
+    height: 340px;
+    bottom: -140px;
+    left: 32%;
+    animation: shapeDrift 28s ease-in-out infinite;
+}
+
+.hero .shape:nth-child(3) {
+    width: 148px;
+    height: 148px;
+    top: 15%;
+    right: -34px;
+    animation: shapeSpin 80s linear infinite;
+}
+
+.hero .shape:nth-child(4) {
+    bottom: 24%;
+    left: 47%;
+    animation: shapeDrift 16s ease-in-out infinite;
+}
+
+/* about */
+.about .shape:nth-child(1) {
+    width: 260px;
+    height: 260px;
+    top: 16%;
+    right: -100px;
+    border-color: rgba(193, 146, 69, 0.22);
+    animation: shapeFloat 26s ease-in-out infinite;
+}
+
+.about .shape:nth-child(2) {
+    width: 120px;
+    height: 120px;
+    bottom: 6%;
+    left: -46px;
+    animation: shapeSpin 60s linear infinite reverse;
+}
+
+.about .shape:nth-child(3) {
+    top: 12%;
+    left: 42%;
+    animation: shapeDrift 18s ease-in-out infinite;
+}
+
+/* menu */
+.menu-section .shape:nth-child(1) {
+    width: 440px;
+    height: 440px;
+    top: -190px;
+    right: -160px;
+    border-color: rgba(193, 146, 69, 0.16);
+    animation: shapeFloat 30s ease-in-out infinite;
+}
+
+.menu-section .shape:nth-child(2) {
+    width: 360px;
+    height: 360px;
+    bottom: -170px;
+    left: -140px;
+    animation: shapeDrift 32s ease-in-out infinite;
+}
+
+.menu-section .shape:nth-child(3) {
+    top: 34%;
+    left: 4%;
+    animation: shapeDrift 17s ease-in-out infinite;
+}
+
+/* gallery */
+.gallery-section .shape:nth-child(1) {
+    width: 320px;
+    height: 320px;
+    bottom: -130px;
+    right: 10%;
+    animation: shapeFloat 26s ease-in-out infinite;
+}
+
+.gallery-section .shape:nth-child(2) {
+    width: 150px;
+    height: 150px;
+    top: 8%;
+    left: -40px;
+    background: rgba(20, 52, 42, 0.06);
+    animation: shapeSpin 70s linear infinite;
+}
+
+.gallery-section .shape:nth-child(3) {
+    top: 62%;
+    right: 5%;
+    animation: shapeDrift 20s ease-in-out infinite;
+}
+
+/* testimonials (dark) */
+.testimonials .shape.ring {
+    border-color: rgba(232, 211, 163, 0.18);
+}
+
+.testimonials .shape.dot {
+    background: rgba(232, 211, 163, 0.38);
+}
+
+.testimonials .shape:nth-child(1) {
+    width: 300px;
+    height: 300px;
+    top: -110px;
+    right: 6%;
+    animation: shapeFloat 24s ease-in-out infinite;
+}
+
+.testimonials .shape:nth-child(2) {
+    width: 6px;
+    height: 6px;
+    bottom: 22%;
+    left: 12%;
+    animation: shapeDrift 15s ease-in-out infinite;
+}
+
+.testimonials .shape:nth-child(3) {
+    width: 4px;
+    height: 4px;
+    top: 26%;
+    right: 20%;
+    animation: shapeDrift 19s ease-in-out infinite reverse;
+}
+
+.testimonials .shape:nth-child(4) {
+    width: 130px;
+    height: 130px;
+    bottom: -50px;
+    left: -40px;
+    animation: shapeFloat 28s ease-in-out infinite;
+}
+
+/* reserve */
+.reserve .shape:nth-child(1) {
+    width: 400px;
+    height: 400px;
+    top: -160px;
+    right: -100px;
+    animation: shapeFloat 30s ease-in-out infinite;
+}
+
+.reserve .shape:nth-child(2) {
+    width: 230px;
+    height: 230px;
+    bottom: -90px;
+    left: 16%;
+    border-color: rgba(193, 146, 69, 0.2);
+    animation: shapeDrift 24s ease-in-out infinite;
+}
+
+.reserve .shape:nth-child(3) {
+    top: 18%;
+    left: 5%;
+    animation: shapeDrift 16s ease-in-out infinite reverse;
+}
+
+@keyframes shapeFloat {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(24px, -28px, 0); }
+}
+
+@keyframes shapeDrift {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(-32px, 22px, 0); }
+}
+
+@keyframes shapeSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shape {
+        animation: none !important;
+    }
+}
+
 /* ------------------------------- reveal on scroll */
 
 .reveal {
