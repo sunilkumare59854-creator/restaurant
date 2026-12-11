@@ -348,9 +348,9 @@ h1 em {
     overflow: hidden;
     padding: 70px 0 84px;
     background:
-        radial-gradient(900px 480px at 88% -10%, rgba(246, 234, 210, 0.9) 0%, rgba(246, 234, 210, 0) 62%),
-        radial-gradient(700px 400px at -10% 110%, rgba(241, 231, 212, 0.85) 0%, rgba(241, 231, 212, 0) 60%),
-        rgba(250, 246, 238, 0.72);
+        radial-gradient(900px 480px at 88% -10%, rgba(246, 234, 210, 0.75) 0%, rgba(246, 234, 210, 0) 62%),
+        radial-gradient(700px 400px at -10% 110%, rgba(241, 231, 212, 0.7) 0%, rgba(241, 231, 212, 0) 60%),
+        rgba(250, 246, 238, 0.60);
 }
 
 .hero-inner {
@@ -665,7 +665,7 @@ h1 em {
 
 .menu-section {
     padding: clamp(72px, 9vw, 116px) 0;
-    background: rgba(255, 253, 249, 0.74);
+    background: rgba(255, 253, 249, 0.62);
     border-block: 1px solid var(--line);
 }
 
@@ -1145,7 +1145,7 @@ h1 em {
 
 .gallery-section {
     padding: clamp(72px, 9vw, 116px) 0;
-    background: rgba(242, 235, 221, 0.68);
+    background: rgba(242, 235, 221, 0.54);
 }
 
 .gallery-grid {
@@ -1230,7 +1230,7 @@ h1 em {
     background:
         radial-gradient(760px 420px at 15% 0%, rgba(193, 146, 69, 0.16), transparent 65%),
         radial-gradient(620px 380px at 100% 100%, rgba(232, 211, 163, 0.1), transparent 60%),
-        rgba(20, 52, 42, 0.94);
+        rgba(20, 52, 42, 0.90);
     color: var(--cream);
 }
 
@@ -1340,8 +1340,8 @@ h1 em {
 .reserve {
     padding: clamp(72px, 9vw, 116px) 0;
     background:
-        radial-gradient(620px 420px at 100% 10%, rgba(245, 235, 216, 0.9), transparent 65%),
-        rgba(250, 246, 238, 0.66);
+        radial-gradient(620px 420px at 100% 10%, rgba(245, 235, 216, 0.75), transparent 65%),
+        rgba(250, 246, 238, 0.55);
 }
 
 .reserve-inner {
@@ -1871,32 +1871,33 @@ main,
 }
 
 .bg-shape.faint {
-    opacity: 0.5;
+    opacity: 0.55;
 }
 
 .bg-shape.ring {
-    border: 1.5px solid rgba(193, 146, 69, 0.30);
+    border: 2px solid rgba(193, 146, 69, 0.70);
     border-radius: 50%;
 }
 
 .bg-shape.dot {
     border-radius: 50%;
-    background: rgba(193, 146, 69, 0.38);
+    background: rgba(193, 146, 69, 0.80);
+    box-shadow: 0 0 14px rgba(193, 146, 69, 0.35);
 }
 
 .bg-shape.blob {
     border-radius: 50%;
-    background: radial-gradient(circle at 34% 32%, rgba(193, 146, 69, 0.24), rgba(193, 146, 69, 0) 68%);
+    background: radial-gradient(circle at 34% 32%, rgba(193, 146, 69, 0.45), rgba(193, 146, 69, 0) 68%);
     filter: blur(2px);
 }
 
 .bg-shape.square {
-    border: 1.5px solid rgba(20, 52, 42, 0.16);
+    border: 2px solid rgba(20, 52, 42, 0.34);
     border-radius: 26%;
 }
 
 .bg-shape.leaf {
-    background: rgba(20, 52, 42, 0.09);
+    background: rgba(20, 52, 42, 0.18);
     border-radius: 64% 8% 64% 8%;
 }
 
