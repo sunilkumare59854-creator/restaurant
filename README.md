@@ -36,7 +36,7 @@ python -m http.server 5500
 
 - Sticky, blur-on-scroll header with active-section link highlighting
 - Animated hero stats, marquee strip, scroll-reveal sections
-- Gentle floating background shapes (rings, blobs, dots) in every section
+- A fixed, translucent background scene with 26 slowly moving shapes (rings, blobs, dots, leaves)
 - Filterable menu (tab accessibility included)
 - Gallery with keyboard-friendly lightbox (Esc / backdrop to close)
 - Auto-rotating review slider with dots, arrows and hover-pause

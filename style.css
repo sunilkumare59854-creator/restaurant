@@ -348,9 +348,9 @@ h1 em {
     overflow: hidden;
     padding: 70px 0 84px;
     background:
-        radial-gradient(900px 480px at 88% -10%, #f6ead2 0%, rgba(246, 234, 210, 0) 62%),
-        radial-gradient(700px 400px at -10% 110%, #f1e7d4 0%, rgba(241, 231, 212, 0) 60%),
-        var(--cream);
+        radial-gradient(900px 480px at 88% -10%, rgba(246, 234, 210, 0.9) 0%, rgba(246, 234, 210, 0) 62%),
+        radial-gradient(700px 400px at -10% 110%, rgba(241, 231, 212, 0.85) 0%, rgba(241, 231, 212, 0) 60%),
+        rgba(250, 246, 238, 0.72);
 }
 
 .hero-inner {
@@ -665,7 +665,7 @@ h1 em {
 
 .menu-section {
     padding: clamp(72px, 9vw, 116px) 0;
-    background: var(--white);
+    background: rgba(255, 253, 249, 0.74);
     border-block: 1px solid var(--line);
 }
 
@@ -846,7 +846,7 @@ h1 em {
 
 .gallery-section {
     padding: clamp(72px, 9vw, 116px) 0;
-    background: var(--cream-2);
+    background: rgba(242, 235, 221, 0.68);
 }
 
 .gallery-grid {
@@ -931,7 +931,7 @@ h1 em {
     background:
         radial-gradient(760px 420px at 15% 0%, rgba(193, 146, 69, 0.16), transparent 65%),
         radial-gradient(620px 380px at 100% 100%, rgba(232, 211, 163, 0.1), transparent 60%),
-        var(--green);
+        rgba(20, 52, 42, 0.94);
     color: var(--cream);
 }
 
@@ -1041,8 +1041,8 @@ h1 em {
 .reserve {
     padding: clamp(72px, 9vw, 116px) 0;
     background:
-        radial-gradient(620px 420px at 100% 10%, #f5ebd8, transparent 65%),
-        var(--cream);
+        radial-gradient(620px 420px at 100% 10%, rgba(245, 235, 216, 0.9), transparent 65%),
+        rgba(250, 246, 238, 0.66);
 }
 
 .reserve-inner {
@@ -1540,242 +1540,78 @@ h1 em {
     transform: rotate(90deg);
 }
 
-/* ------------------------------- animated background shapes */
+/* ------------------------------- animated background scene */
 
-.hero,
-.about,
-.menu-section,
-.gallery-section,
-.reserve {
+/* Content sits above the fixed decoration layer */
+main,
+.site-footer {
     position: relative;
-    overflow: hidden;
+    z-index: 1;
 }
 
-.shapes {
-    position: absolute;
+.bg-scene {
+    position: fixed;
     inset: 0;
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
 }
 
-/* keep real content above the decoration */
-.shapes ~ .wrap {
-    position: relative;
-    z-index: 1;
-}
-
-.shape {
+.bg-shape {
     position: absolute;
+    left: var(--x, 0);
+    top: var(--y, 0);
+    width: var(--s, 40px);
+    height: var(--s, 40px);
     display: block;
     pointer-events: none;
     will-change: transform;
+    animation: var(--anim, shapeFloat) var(--dur, 26s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    animation-direction: var(--dir, normal);
 }
 
-.shape.ring {
-    border: 1px solid rgba(193, 146, 69, 0.30);
+.bg-shape.faint {
+    opacity: 0.5;
+}
+
+.bg-shape.ring {
+    border: 1.5px solid rgba(193, 146, 69, 0.30);
     border-radius: 50%;
 }
 
-.shape.blob {
+.bg-shape.dot {
     border-radius: 50%;
-    background: radial-gradient(circle at 34% 32%, rgba(193, 146, 69, 0.20), rgba(193, 146, 69, 0) 68%);
+    background: rgba(193, 146, 69, 0.38);
+}
+
+.bg-shape.blob {
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 32%, rgba(193, 146, 69, 0.24), rgba(193, 146, 69, 0) 68%);
     filter: blur(2px);
 }
 
-.shape.dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: rgba(193, 146, 69, 0.34);
+.bg-shape.square {
+    border: 1.5px solid rgba(20, 52, 42, 0.16);
+    border-radius: 26%;
 }
 
-.shape.outline {
-    border: 1px solid rgba(20, 52, 42, 0.13);
-    border-radius: 24%;
-}
-
-.shape.leaf {
-    background: rgba(20, 52, 42, 0.07);
-    border-radius: 62% 8% 62% 8%;
-}
-
-/* hero */
-.hero .shape:nth-child(1) {
-    width: 380px;
-    height: 380px;
-    top: -150px;
-    left: -130px;
-    animation: shapeFloat 22s ease-in-out infinite;
-}
-
-.hero .shape:nth-child(2) {
-    width: 340px;
-    height: 340px;
-    bottom: -140px;
-    left: 32%;
-    animation: shapeDrift 28s ease-in-out infinite;
-}
-
-.hero .shape:nth-child(3) {
-    width: 148px;
-    height: 148px;
-    top: 15%;
-    right: -34px;
-    animation: shapeSpin 80s linear infinite;
-}
-
-.hero .shape:nth-child(4) {
-    bottom: 24%;
-    left: 47%;
-    animation: shapeDrift 16s ease-in-out infinite;
-}
-
-/* about */
-.about .shape:nth-child(1) {
-    width: 260px;
-    height: 260px;
-    top: 16%;
-    right: -100px;
-    border-color: rgba(193, 146, 69, 0.22);
-    animation: shapeFloat 26s ease-in-out infinite;
-}
-
-.about .shape:nth-child(2) {
-    width: 120px;
-    height: 120px;
-    bottom: 6%;
-    left: -46px;
-    animation: shapeSpin 60s linear infinite reverse;
-}
-
-.about .shape:nth-child(3) {
-    top: 12%;
-    left: 42%;
-    animation: shapeDrift 18s ease-in-out infinite;
-}
-
-/* menu */
-.menu-section .shape:nth-child(1) {
-    width: 440px;
-    height: 440px;
-    top: -190px;
-    right: -160px;
-    border-color: rgba(193, 146, 69, 0.16);
-    animation: shapeFloat 30s ease-in-out infinite;
-}
-
-.menu-section .shape:nth-child(2) {
-    width: 360px;
-    height: 360px;
-    bottom: -170px;
-    left: -140px;
-    animation: shapeDrift 32s ease-in-out infinite;
-}
-
-.menu-section .shape:nth-child(3) {
-    top: 34%;
-    left: 4%;
-    animation: shapeDrift 17s ease-in-out infinite;
-}
-
-/* gallery */
-.gallery-section .shape:nth-child(1) {
-    width: 320px;
-    height: 320px;
-    bottom: -130px;
-    right: 10%;
-    animation: shapeFloat 26s ease-in-out infinite;
-}
-
-.gallery-section .shape:nth-child(2) {
-    width: 150px;
-    height: 150px;
-    top: 8%;
-    left: -40px;
-    background: rgba(20, 52, 42, 0.06);
-    animation: shapeSpin 70s linear infinite;
-}
-
-.gallery-section .shape:nth-child(3) {
-    top: 62%;
-    right: 5%;
-    animation: shapeDrift 20s ease-in-out infinite;
-}
-
-/* testimonials (dark) */
-.testimonials .shape.ring {
-    border-color: rgba(232, 211, 163, 0.18);
-}
-
-.testimonials .shape.dot {
-    background: rgba(232, 211, 163, 0.38);
-}
-
-.testimonials .shape:nth-child(1) {
-    width: 300px;
-    height: 300px;
-    top: -110px;
-    right: 6%;
-    animation: shapeFloat 24s ease-in-out infinite;
-}
-
-.testimonials .shape:nth-child(2) {
-    width: 6px;
-    height: 6px;
-    bottom: 22%;
-    left: 12%;
-    animation: shapeDrift 15s ease-in-out infinite;
-}
-
-.testimonials .shape:nth-child(3) {
-    width: 4px;
-    height: 4px;
-    top: 26%;
-    right: 20%;
-    animation: shapeDrift 19s ease-in-out infinite reverse;
-}
-
-.testimonials .shape:nth-child(4) {
-    width: 130px;
-    height: 130px;
-    bottom: -50px;
-    left: -40px;
-    animation: shapeFloat 28s ease-in-out infinite;
-}
-
-/* reserve */
-.reserve .shape:nth-child(1) {
-    width: 400px;
-    height: 400px;
-    top: -160px;
-    right: -100px;
-    animation: shapeFloat 30s ease-in-out infinite;
-}
-
-.reserve .shape:nth-child(2) {
-    width: 230px;
-    height: 230px;
-    bottom: -90px;
-    left: 16%;
-    border-color: rgba(193, 146, 69, 0.2);
-    animation: shapeDrift 24s ease-in-out infinite;
-}
-
-.reserve .shape:nth-child(3) {
-    top: 18%;
-    left: 5%;
-    animation: shapeDrift 16s ease-in-out infinite reverse;
+.bg-shape.leaf {
+    background: rgba(20, 52, 42, 0.09);
+    border-radius: 64% 8% 64% 8%;
 }
 
 @keyframes shapeFloat {
     0%, 100% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(24px, -28px, 0); }
+    33% { transform: translate3d(30px, -24px, 0); }
+    66% { transform: translate3d(-18px, 30px, 0); }
 }
 
 @keyframes shapeDrift {
     0%, 100% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(-32px, 22px, 0); }
+    25% { transform: translate3d(-26px, 18px, 0); }
+    50% { transform: translate3d(14px, 34px, 0); }
+    75% { transform: translate3d(32px, -12px, 0); }
 }
 
 @keyframes shapeSpin {
@@ -1784,7 +1620,7 @@ h1 em {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .shape {
+    .bg-shape {
         animation: none !important;
     }
 }
