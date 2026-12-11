@@ -224,13 +224,23 @@
                     <p class="section-sub" id="menuMeta">19 dishes · updated seasonally</p>
                 </div>
 
-                <div class="menu-tabs reveal" role="tablist" aria-label="Filter the menu">
-                    <button class="menu-tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
-                    <button class="menu-tab" role="tab" aria-selected="false" data-filter="starters">Starters</button>
-                    <button class="menu-tab" role="tab" aria-selected="false" data-filter="mains">Mains</button>
-                    <button class="menu-tab" role="tab" aria-selected="false" data-filter="breads">Breads &amp; Rice</button>
-                    <button class="menu-tab" role="tab" aria-selected="false" data-filter="desserts">Desserts</button>
-                    <button class="menu-tab" role="tab" aria-selected="false" data-filter="drinks">Drinks</button>
+                <div class="menu-toolbar reveal">
+                    <div class="menu-tabs" role="tablist" aria-label="Filter the menu">
+                        <button class="menu-tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+                        <button class="menu-tab" role="tab" aria-selected="false" data-filter="starters">Starters</button>
+                        <button class="menu-tab" role="tab" aria-selected="false" data-filter="mains">Mains</button>
+                        <button class="menu-tab" role="tab" aria-selected="false" data-filter="breads">Breads &amp; Rice</button>
+                        <button class="menu-tab" role="tab" aria-selected="false" data-filter="desserts">Desserts</button>
+                        <button class="menu-tab" role="tab" aria-selected="false" data-filter="drinks">Drinks</button>
+                    </div>
+
+                    <label class="menu-search">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input id="menuSearch" type="search" placeholder="Search dishes…" aria-label="Search the menu">
+                    </label>
                 </div>
 
                 <div class="menu-grid" id="menuGrid">
@@ -547,6 +557,12 @@
 
                 </div>
 
+                <div class="menu-empty" id="menuEmpty" hidden>
+                    <strong>No dishes found</strong>
+                    <p>Try “biryani”, “paneer” or clear the filters to see everything.</p>
+                    <button type="button" class="menu-reset" id="menuReset">Clear filters</button>
+                </div>
+
                 <p class="menu-note reveal">All prices are inclusive of taxes. Jain and vegan options available on request.</p>
             </div>
         </section>
@@ -796,6 +812,27 @@
 
     <button class="to-top" id="toTop" aria-label="Back to top">&#8593;</button>
     <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="dish-modal" id="dishModal" role="dialog" aria-modal="true" aria-labelledby="dishTitle" aria-hidden="true">
+        <div class="dish-panel">
+            <button class="dish-close" id="dishClose" aria-label="Close dish details">&#10005;</button>
+            <div class="dish-media">
+                <img id="dishImg" alt="">
+                <span class="dish-flag" id="dishFlag" hidden></span>
+            </div>
+            <div class="dish-info">
+                <p class="dish-cat" id="dishCat"></p>
+                <h3 id="dishTitle"></h3>
+                <p class="dish-desc" id="dishDesc"></p>
+                <div class="dish-tags" id="dishTags"></div>
+                <div class="dish-foot">
+                    <span class="dish-price" id="dishPrice"></span>
+                    <a class="btn btn-dark" href="#contact" id="dishReserve">Reserve a table</a>
+                </div>
+                <p class="dish-note">Allergen information is available with your server.</p>
+            </div>
+        </div>
+    </div>
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
         <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&#10005;</button>
